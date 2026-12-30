@@ -57,7 +57,7 @@ export const credentials: Credential[] = [
 ];
 export const albums = [
  {name:"About Me",sub:"Experience & values",id:"origin",color:"#ed1d24",secondary:"#ffd32a",symbol:"✳"},
- {name:"The Projects",sub:"Work & experiments",id:"projects",color:"#ffd32a",secondary:"#111111",symbol:"⚡"},
+ {name:"The Projects",sub:"Work & experiments",id:"projects",color:"#ffd32a",secondary:"#111111",symbol:"ϟ"},
  {name:"Research Files",sub:"Papers & speaking",id:"research",color:"#1d4e9e",secondary:"#f5f3eb",symbol:"✷"},
  {name:"Tech Stack",sub:"Tools & techniques",id:"skills",color:"#f5f3eb",secondary:"#ed1d24",symbol:"</>"},
  {name:"Certifications",sub:"Credentials & awards",id:"awards",color:"#ffd32a",secondary:"#1d4e9e",symbol:"★"},

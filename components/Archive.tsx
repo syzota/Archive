@@ -41,10 +41,32 @@ function SectionHeading({label,title,desc}:{label:string;title:string;desc?:stri
 }
 function DocumentationView({item}:{item:Evidence}){
  const docs=evidence(item);
- if(!docs.length)return <div className="blank-media">Documentation not added yet.</div>;
- return <div className="evidence-list">{docs.map((doc,i)=><figure key={doc.url+i} className="evidence-item" data-file-kind={assetKind(doc.url,doc.kind)}>
-  {assetKind(doc.url,doc.kind)==="pdf"?<a className="evidence-pdf" href={doc.url} target="_blank" rel="noopener noreferrer"><span className="evidence-pdf-icon" aria-hidden="true">PDF</span><span><strong>{doc.label}</strong><small>Open PDF document ↗</small></span></a>:<><a href={doc.url} target="_blank" rel="noopener noreferrer" className="evidence-photo"><img className="documentation-image" src={doc.url} alt={doc.label} loading="lazy"/></a><figcaption>{doc.label} <a href={doc.url} target="_blank" rel="noopener noreferrer">Open image ↗</a></figcaption></>}
- </figure>)}</div>
+ const photos=docs.filter(doc=>assetKind(doc.url,doc.kind)==="image");
+ const pdfs=docs.filter(doc=>assetKind(doc.url,doc.kind)==="pdf");
+ return <div className="evidence-list">
+  {!docs.length&&<div className="blank-media">Documentation not added yet.</div>}
+  {photos.length>0&&<DocumentationStack key={JSON.stringify(photos)} photos={photos}/>}
+  {pdfs.map((doc,i)=><figure key={doc.url+i} className="evidence-item" data-file-kind="pdf"><a className="evidence-pdf" href={doc.url} target="_blank" rel="noopener noreferrer"><span className="evidence-pdf-icon" aria-hidden="true">PDF</span><span><strong>{doc.label}</strong><small>Open PDF document ↗</small></span></a></figure>)}
+ </div>
+}
+function DocumentationStack({photos}:{photos:ReturnType<typeof evidence>}){
+ const [active,setActive]=useState(0);
+ const touch=useRef<number|null>(null);
+ const count=photos.length;
+ const move=(step:number)=>setActive(n=>(n+step+count)%count);
+ const current=photos[active];
+ return <section className="doc-stack" aria-label="Documentation photos">
+  <div className="doc-stack-stage" onTouchStart={e=>{touch.current=e.touches[0].clientX}} onTouchEnd={e=>{if(touch.current===null)return;const dx=e.changedTouches[0].clientX-touch.current;touch.current=null;if(Math.abs(dx)>45)move(dx<0?1:-1)}} onTouchCancel={()=>{touch.current=null}}>
+   {photos.map((doc,i)=>{
+    const offset=(i-active+count)%count;
+    return <button key={doc.url+i} type="button" className="doc-stack-card" data-slot={offset<3?offset:"hidden"} tabIndex={offset===0?0:-1} aria-hidden={offset!==0} aria-label={count>1?"Next documentation photo":"Open original photo"} onClick={()=>count>1?move(1):window.open(doc.url,"_blank","noopener,noreferrer")}>
+     <img src={doc.url} alt={doc.label} loading={offset===0?"eager":"lazy"} draggable={false}/>
+    </button>
+   })}
+  </div>
+  <div className="doc-stack-caption" aria-live="polite"><strong>{current.label}</strong><a href={current.url} target="_blank" rel="noopener noreferrer">Open image ↗</a></div>
+  {count>1&&<div className="doc-stack-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous photo">←</button><span>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><button type="button" onClick={()=>move(1)} aria-label="Next photo">→</button></div>}
+ </section>
 }
 function ExperienceDetail({item,organization=false}:{item:Experience|Organization;organization?:boolean}){
  const docs=evidence(item);
@@ -202,7 +224,7 @@ export default function Archive({content=defaults}:{content?:CmsContent}){
     <nav className={mobileNav?"main-nav is-open":"main-nav"} aria-label="Main navigation">
      <a href="#origin" onClick={e=>go("origin",e)}>About</a><a href="#projects" onClick={e=>go("projects",e)}>Projects</a><a href="#research" onClick={e=>go("research",e)}>Research</a><a href="#skills" onClick={e=>go("skills",e)}>Skills</a><a href="#contact" onClick={e=>go("contact",e)}>Contact</a><a href="/recruiter" className="recruiter-nav">Recruiter</a>
     </nav>
-    <div className="header-right"><button className="cv-button" onClick={()=>setDialogContent({kind:"cv"})}>CV</button><button className="motion-control" aria-label={motion?"Reduce motion":"Enable motion"} aria-pressed={!motion} title={motion?"Reduce motion":"Enable motion"} onClick={()=>setMotion(v=>!v)}>{motion?"Ⅱ":"▶"}</button><button className="theme-toggle" aria-label={dark?"Switch to day mode":"Switch to night mode"} aria-pressed={dark} onClick={switchTheme}><span>{dark?"☾":"☀"}</span></button><button className="mobile-menu" aria-label="Toggle navigation" aria-expanded={mobileNav} onClick={()=>setMobileNav(v=>!v)}>{mobileNav?"×":"☰"}</button></div>
+    <div className="header-right"><button className="cv-button" onClick={()=>setDialogContent({kind:"cv"})}>CV</button><button className="motion-control" aria-label={motion?"Reduce motion":"Enable motion"} aria-pressed={!motion} title={motion?"Reduce motion":"Enable motion"} onClick={()=>setMotion(v=>!v)}>{motion?"Ⅱ":"▶"}</button><button className="theme-toggle" aria-label={dark?"Switch to day mode":"Switch to night mode"} aria-pressed={dark} onClick={switchTheme}><span>{dark?"☾":"☼"}</span></button><button className="mobile-menu" aria-label="Toggle navigation" aria-expanded={mobileNav} onClick={()=>setMobileNav(v=>!v)}>{mobileNav?"×":"☰"}</button></div>
     <div className="page-progress" ref={progress}/>
   </header>
   <main id="home">
@@ -254,7 +276,7 @@ export default function Archive({content=defaults}:{content?:CmsContent}){
    </section>
    <section id="skills" className="section arsenal">
      <SectionHeading label="Skills" title="Tech stack" desc="Languages, frameworks, graphics and tools used in my projects."/>
-     <div className="skill-grid">{skillGroups.map((g,i)=><article className="skill-card" key={g.name} data-reveal onPointerMove={tiltMove} onPointerLeave={tiltLeave} style={{"--skill-color":["#ed1d24","#ffd32a","#1d4e9e","#f5f3eb","#ffd32a","#1d4e9e"][i%6]} as CSSProperties}><div className="skill-card-top"><h3>{g.name}</h3><span>{["</>","{ }","▣","▤","✳","⚡"][i%6]}</span></div><div className="skill-chips">{g.items.map((x,j)=><span key={x} style={{"--i":j} as CSSProperties}>{x}</span>)}</div></article>)}</div>
+     <div className="skill-grid">{skillGroups.map((g,i)=><article className="skill-card" key={g.name} data-reveal onPointerMove={tiltMove} onPointerLeave={tiltLeave} style={{"--skill-color":["#ed1d24","#ffd32a","#1d4e9e","#f5f3eb","#ffd32a","#1d4e9e"][i%6]} as CSSProperties}><div className="skill-card-top"><h3>{g.name}</h3><span>{["</>","{ }","▣","▤","✳","ϟ"][i%6]}</span></div><div className="skill-chips">{g.items.map((x,j)=><span key={x} style={{"--i":j} as CSSProperties}>{x}</span>)}</div></article>)}</div>
    </section>
    <section id="awards" className="section awards">
      <SectionHeading label="Credentials" title="Certifications & awards" desc="Credentials, learning milestones, and recognition. Certificate scans can be added later."/>

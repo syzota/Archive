@@ -76,3 +76,21 @@
 @media(max-width:850px){.archive-app .contact-studio{grid-template-columns:1fr;gap:28px}.archive-app .contact-info h2{font-size:clamp(78px,15vw,135px)}.archive-app .contact-visual{margin-top:20px;max-width:345px}.archive-app .contact-panel{box-shadow:5px 5px 0 #ed1d24}}
 @media(max-width:530px){.archive-app .contact-fields{grid-template-columns:1fr}.archive-app .contact-info h2{font-size:clamp(72px,18vw,108px)}.archive-app .experience-open{grid-template-columns:1fr;gap:6px}.archive-app .profile-detail-grid:has(img){grid-template-columns:1fr}.archive-app .organization-open{gap:4px}.archive-app .org-open-label{font-size:10px}.archive-app .contact-letter{width:62px;height:62px;font-size:38px}}
 @media(prefers-reduced-motion:reduce){.archive-app .contact-letter,.archive-app .contact-orbit small,.archive-app .contact-signal i{animation:none}.archive-app .experience-open,.archive-app .organization-open,.archive-app .contact-send,.archive-app .origin-profile-action span{transition:none}}
+
+
+/* Documentation: fixed-size, responsive photo deck. */
+.archive-app .doc-stack{width:100%;max-width:390px;min-width:0;margin:8px auto 16px}
+.archive-app .doc-stack-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:1.22;touch-action:pan-y}
+.archive-app .doc-stack-card{position:absolute;top:50%;left:50%;width:84%;aspect-ratio:4/3;display:block;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 5px 14px #0003;overflow:hidden;cursor:pointer;transform:translate(-50%,-50%);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .35s;opacity:1}
+.archive-app .doc-stack-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:4px;pointer-events:none}
+.archive-app .doc-stack-card[data-slot="0"]{z-index:3;transform:translate(-50%,-50%)}
+.archive-app .doc-stack-card[data-slot="1"]{z-index:2;transform:translate(-42%,-50%) rotate(8deg) scale(.94);pointer-events:none}
+.archive-app .doc-stack-card[data-slot="2"]{z-index:1;transform:translate(-58%,-50%) rotate(-8deg) scale(.90);pointer-events:none}
+.archive-app .doc-stack-card[data-slot="hidden"]{z-index:0;opacity:0;transform:translate(-50%,-50%) scale(.84);pointer-events:none}
+.archive-app .doc-stack-caption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;overflow-wrap:anywhere;padding:0 8px}
+.archive-app .doc-stack-caption a{flex-shrink:0;font-weight:700}
+.archive-app .doc-stack-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font:700 12px var(--mono)}
+.archive-app .doc-stack-controls button{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer;border-radius:4px;font-size:18px}
+.archive-app .doc-stack-controls button:hover{background:#ffd32a;color:#111}
+.archive-app .doc-stack button:focus-visible,.archive-app .doc-stack a:focus-visible{outline:2px solid #d6a900;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.archive-app .doc-stack-card{transition:none}}
