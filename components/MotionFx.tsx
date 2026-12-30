@@ -32,7 +32,7 @@ export function IntroLoader({progress,label,leaving,onSkip}:{progress:number;lab
    <div className="intro-brand-wrap"><div className="loader-brand">SYZOTA<span>.</span></div></div>
    <div className="loader-status" role="status" aria-live="polite"><span>{label}</span><strong>{progress}%</strong></div>
    <div className="loader-progress" role="progressbar" aria-label="Archive loading" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><div style={{width:progress+"%"}}/></div>
-   <button className="underlink intro-skip" onClick={onSkip}>Skip intro <span aria-hidden="true">↗</span></button>
+   <button className="underlink intro-skip" onClick={onSkip}>Skip intro <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></span></button>
   </div>
  </div>
 }
@@ -112,7 +112,7 @@ export function CertificateBrowser({credentials,onOpen,motion}:{credentials:Cred
   <p className="results-count">{found.length} of {credentials.length} certificates</p>
   <div className={"wallet-list wallet-"+mode} ref={list}>
    {found.map(({c,index},i)=><button type="button" className="wallet-card" key={c.name+index} onPointerMove={tiltMove} onPointerLeave={tiltLeave} onClick={()=>onOpen(index)} style={{"--wallet-color":["#ffd32a","#ed1d24","#1d4e9e","#f5f3eb"][index%4],"--wallet-ink":index%4===1||index%4===2?"#f5f3eb":"#111","--i":Math.min(i,12)} as CSSProperties}>
-    <div className="wallet-face"><span className="wallet-type">{c.type}</span><span className="wallet-symbol" aria-hidden="true">✦</span><strong>{c.name}</strong><small>{c.issuer}</small><span className="wallet-open">Open certificate <b>↗</b></span></div>
+    <div className="wallet-face"><span className="wallet-type">{c.type}</span><span className="wallet-symbol" aria-hidden="true">✦</span><strong>{c.name}</strong><small>{c.issuer}</small><span className="wallet-open">Open certificate <b><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></b></span></div>
    </button>)}
   </div>
   {!found.length&&<p>No matching certificates.</p>}
