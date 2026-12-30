@@ -1,0 +1,9 @@
+/* Keep the expanded desktop navigation readable with the recruiter entry. */
+.archive-app .main-nav .recruiter-nav{color:var(--text);font-weight:700;white-space:nowrap}
+@media(min-width:901px) and (max-width:1150px){.archive-app .main-nav{gap:15px}.archive-app .site-header{gap:14px}}
+@media(min-width:631px) and (max-width:900px){
+ .archive-app .main-nav{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surface);border:2px solid var(--line);padding:12px var(--pad);gap:4px}
+ .archive-app .main-nav.is-open{display:flex}
+ .archive-app .main-nav a{padding:10px 0;border-bottom:1px solid var(--line)}
+ .archive-app .mobile-menu{display:block}
+}

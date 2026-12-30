@@ -1,0 +1,18 @@
+.lost-record-page{background:#111722;color:#f5f3eb;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;border:6px solid #f5f3eb}
+.lost-record-page header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px var(--pad);border-bottom:1px solid #f5f3eb66}
+.lost-record-page header>a:last-child{font-size:13px;font-weight:700;color:#ffd32a}
+.lost-record-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,90px);max-width:1120px;width:100%;margin:auto;padding:35px var(--pad)}
+.lost-record-art{position:relative;aspect-ratio:1;display:grid;place-items:center;background:#1d4e9e;border:2px solid #f5f3eb;overflow:hidden;box-shadow:7px 7px 0 #ed1d24}
+.lost-record-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 35px,#f5f3eb18 36px 37px)}
+.lost-disc{width:75%;aspect-ratio:1;border:2px solid #f5f3eb;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#101010 0 7px,#3c3c3c 8px 9px,#151515 10px 13px);box-shadow:7px 11px 0 #11172277;animation:lost-disc-spin 13s linear infinite}
+.lost-disc-label{width:36%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffd32a;color:#111;position:relative;border:2px solid #111;transform:rotate(-9deg)}
+.lost-disc-label span{font:italic 700 clamp(24px,4.5vw,73px)/1 var(--display)}
+.lost-disc-label i{width:9px;height:9px;background:#111;position:absolute;border-radius:50%;bottom:19%}
+.lost-scratch{position:absolute;right:5%;bottom:7%;background:#ed1d24;color:#fff;border:2px solid white;box-shadow:4px 4px #111;font:italic 700 clamp(22px,4vw,48px)/.85 var(--display);padding:9px 15px;transform:rotate(-8deg)}
+.lost-record-copy>span{font:700 12px/1.4 var(--mono);color:#ffd32a}
+.lost-record-copy h1{text-transform:uppercase;font:italic 700 clamp(68px,12vw,140px)/.75 var(--display);letter-spacing:-.035em;margin:20px 0 25px}
+.lost-record-copy p{max-width:340px;font-size:17px;line-height:1.5}
+.lost-record-copy>a{display:inline-flex;margin-top:24px;color:#111;background:#ffd32a;border:2px solid #111;box-shadow:4px 4px #f5f3eb;padding:10px 16px;font-weight:700}
+@keyframes lost-disc-spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.lost-record-layout{grid-template-columns:1fr;gap:25px;padding:25px}.lost-record-art{max-width:380px;width:100%;justify-self:center}.lost-record-copy h1{font-size:clamp(74px,16vw,120px)}}
+@media(prefers-reduced-motion:reduce){.lost-disc{animation:none}}

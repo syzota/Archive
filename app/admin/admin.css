@@ -1,0 +1,51 @@
+/* Admin styles only. No change to public v0.3 CSS. */
+.studio,.studio-login{background:#f5f3eb;color:#111;min-height:100vh;font-family:Inter,Arial,sans-serif;line-height:1.45}
+.studio-login{display:grid;align-content:center;justify-items:center;gap:24px;padding:25px}
+.studio-brand{font:700 36px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:-.04em;color:#111;text-decoration:none}
+.studio-brand span{color:#ed1d24}
+.studio-login-card{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #111;padding:30px;width:min(420px,92vw);display:grid;gap:16px}
+.studio-login-card h1,.studio h1{font:700 48px/1 "Barlow Condensed",Arial,sans-serif;margin:0}
+.studio-login-card p,.studio-heading p{margin:0;color:#626262}
+.studio label,.studio-login label{font-size:14px;font-weight:700;display:grid;gap:6px}
+.studio input:not([type=checkbox]),.studio textarea,.studio select,.studio-login input{width:100%;padding:10px 12px;border:1px solid #b3b0a8;border-radius:0;background:#fff;color:#111;font:inherit;box-sizing:border-box}
+.studio input[type=color]{height:42px;padding:4px;max-width:110px}
+.studio button,.studio-login button{border:1px solid #111;background:white;color:#111;font-size:13px;font-weight:700;padding:10px 13px;cursor:pointer;white-space:normal}
+.studio button:hover,.studio-login button:hover{background:#ffd32a}
+.studio button:disabled,.studio-login button:disabled{opacity:.5;cursor:not-allowed}
+.studio .studio-primary,.studio-login .studio-primary{background:#ffd32a;box-shadow:3px 3px 0 #111;border:2px solid #111}
+.studio .studio-danger{color:#a91a20}
+.studio-header{background:white;border-bottom:2px solid #111;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.studio-header>div{display:flex;align-items:center;gap:12px}
+.studio-layout{display:grid;grid-template-columns:minmax(215px,245px) minmax(0,1fr);min-height:calc(100vh - 77px)}
+.studio-nav{display:flex;flex-direction:column;gap:6px;padding:24px 14px;background:#111}
+.studio-nav button{background:transparent;border:1px solid #555;color:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500}
+.studio-nav button[aria-pressed=true],.studio-nav button:hover{background:#ffd32a;color:#111;border-color:#ffd32a;font-weight:700}
+.studio-main{padding:clamp(20px,4vw,48px);max-width:1200px;width:100%;margin:0 auto}
+.studio-heading,.studio-tools{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;margin-bottom:20px}
+.studio-heading p{margin-top:8px;font-size:14px}
+.studio-tools input{max-width:390px}
+.studio-header .studio-tools{margin:0}
+.studio-notice{padding:13px 16px;background:#fff0bb;border-left:4px solid #a98300;margin-bottom:20px}
+.studio-import{font-size:13px;justify-content:flex-start}
+.studio-records{border:1px solid #111;background:#fff}
+.studio-records article{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #ddd}
+.studio-records article:last-child{border:0}
+.studio-records article>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.studio-records small{display:block;color:#666;font-size:12px;margin-top:4px}
+.studio-empty{padding:18px}
+.studio-form{border:1px solid #111;background:white;display:grid;gap:18px;padding:clamp(16px,3vw,30px);max-width:920px}
+.studio-form h2{margin:0}
+.studio-form .studio-check{display:flex;align-items:center;gap:9px}
+.studio-docs{display:grid;gap:14px;border:1px solid #aaa;padding:16px}
+.studio-docs legend{font-weight:700;padding:0 5px}
+.studio-docs p{font-size:13px;color:#555;margin:0}
+.studio-doc{display:grid;grid-template-columns:minmax(90px,170px) 1fr;gap:14px;background:#f5f3eb;padding:14px}
+.studio-doc>div{display:grid;gap:10px;min-width:0}
+.studio-doc img,.studio-image{object-fit:contain;max-width:100%;max-height:200px}
+@media(max-width:720px){.studio-layout{grid-template-columns:1fr}.studio-nav{flex-direction:row;overflow:auto;padding:12px}.studio-nav button{flex-shrink:0;white-space:nowrap}.studio-records article{flex-wrap:wrap}.studio-records article>div{flex-basis:100%}.studio-doc{grid-template-columns:1fr}.studio-header{padding:12px}.studio-heading h1{font-size:37px}}
+
+.studio-preview{display:grid;align-content:start;min-width:0}
+.studio-pdf{display:grid;align-content:center;justify-items:start;gap:10px;min-height:110px;padding:14px;background:#fff;border:1px solid #111;color:#111;text-decoration:none;overflow-wrap:anywhere}
+.studio-pdf b{font:700 28px/1 "Barlow Condensed",Arial,sans-serif;background:#ed1d24;color:white;padding:10px 14px}
+.studio-pdf span{font-size:12px;text-decoration:underline}
+.studio-pdf:hover{background:#ffd32a}
