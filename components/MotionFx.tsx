@@ -39,7 +39,7 @@ export function IntroLoader({progress,label,leaving,onSkip}:{progress:number;lab
 
 export function HeroNameplate({name,semester,ready}:{name:string;semester:string;ready:boolean}){
  return <div className="hero-top motion-nameplate" data-ready={ready}>
-  <div className="identity-main"><span className="identity-emblem" aria-hidden="true"><i/><i/><i/><i/><b>✳</b></span>
+  <div className="identity-main"><span className="identity-emblem" aria-hidden="true"><i/><i/><i/><i/><b>✦</b></span>
    <h1 className="profile-name" aria-label={name}>{name.split(/\s+/).filter(Boolean).map((word,i)=><span className="name-word" key={i} style={{"--i":i} as CSSProperties}><span>{word}</span></span>)}</h1>
   </div>
   <div className="identity-pass"><span>INFORMATION SYSTEMS</span><strong>{semester.toUpperCase()}</strong></div>
@@ -95,7 +95,7 @@ export function PointerCat({motion}:{motion:boolean}){
   <div className="cat-head"><div className="cat-ear cat-ear-left"/><div className="cat-ear cat-ear-right"/>
    <div className="cat-eyes"><div className="cat-eye"><i/></div><div className="cat-eye"><i/></div></div>
    <div className="cat-nose"/><div className="cat-mouth"/><div className="cat-whiskers cat-whiskers-left"/><div className="cat-whiskers cat-whiskers-right"/>
-  </div><div className="cat-disc"><i/></div><span className="cat-spark">✳</span>
+  </div><div className="cat-disc"><i/></div><span className="cat-spark">✦</span>
  </div>
 }
 
@@ -112,7 +112,7 @@ export function CertificateBrowser({credentials,onOpen,motion}:{credentials:Cred
   <p className="results-count">{found.length} of {credentials.length} certificates</p>
   <div className={"wallet-list wallet-"+mode} ref={list}>
    {found.map(({c,index},i)=><button type="button" className="wallet-card" key={c.name+index} onPointerMove={tiltMove} onPointerLeave={tiltLeave} onClick={()=>onOpen(index)} style={{"--wallet-color":["#ffd32a","#ed1d24","#1d4e9e","#f5f3eb"][index%4],"--wallet-ink":index%4===1||index%4===2?"#f5f3eb":"#111","--i":Math.min(i,12)} as CSSProperties}>
-    <div className="wallet-face"><span className="wallet-type">{c.type}</span><span className="wallet-symbol" aria-hidden="true">✳</span><strong>{c.name}</strong><small>{c.issuer}</small><span className="wallet-open">Open certificate <b>↗</b></span></div>
+    <div className="wallet-face"><span className="wallet-type">{c.type}</span><span className="wallet-symbol" aria-hidden="true">✦</span><strong>{c.name}</strong><small>{c.issuer}</small><span className="wallet-open">Open certificate <b>↗</b></span></div>
    </button>)}
   </div>
   {!found.length&&<p>No matching certificates.</p>}

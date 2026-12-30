@@ -53,7 +53,7 @@ export default function ContactStudio({ motion, onCV }: { motion: boolean; onCV:
       <p>Have a project, research collaboration, opportunity, or something to share? Send me a message.</p>
       <button className="cta yellow" onClick={onCV}>View CV <span>+</span></button>
       <div className="contact-visual">
-        <div className="contact-orbit" aria-hidden="true"><i/><i/><i/><span className="contact-letter">✉</span><small>↗</small></div>
+        <div className="contact-orbit" aria-hidden="true"><i/><i/><i/><span className="contact-letter">@</span><small>↗</small></div>
         <PointerCat motion={motion}/>
       </div>
     </div>

@@ -56,7 +56,7 @@ export const credentials: Credential[] = [
  {name:"Best Innovation",issuer:"NUFReP Poster Competition",type:"Award · IKN-Riversy",url:"https://ft.unmul.ac.id/read-post/torehkan-prestasi-di-poster-competition-nufrep-2026-mahasiswa-ft-unmul-raih-juara-2-dan-best-innovation-4s"}
 ];
 export const albums = [
- {name:"About Me",sub:"Experience & values",id:"origin",color:"#ed1d24",secondary:"#ffd32a",symbol:"✳"},
+ {name:"About Me",sub:"Experience & values",id:"origin",color:"#ed1d24",secondary:"#ffd32a",symbol:"✦"},
  {name:"The Projects",sub:"Work & experiments",id:"projects",color:"#ffd32a",secondary:"#111111",symbol:"ϟ"},
  {name:"Research Files",sub:"Papers & speaking",id:"research",color:"#1d4e9e",secondary:"#f5f3eb",symbol:"✷"},
  {name:"Tech Stack",sub:"Tools & techniques",id:"skills",color:"#f5f3eb",secondary:"#ed1d24",symbol:"</>"},
