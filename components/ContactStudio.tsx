@@ -70,7 +70,7 @@ export default function ContactStudio({ motion, onCV }: { motion: boolean; onCV:
         </select></label>
         <label>Message<textarea name="message" placeholder="Tell me what you have in mind…" rows={5} required maxLength={3000}/></label>
         <div className="contact-gotcha" aria-hidden="true"><label>Leave empty<input name="_gotcha" tabIndex={-1} autoComplete="off"/></label></div>
-        <button type="submit" className="contact-send" disabled={!configured||status==="sending"}><span>{status==="sending"?"Sending…":status==="sent"?"Send another message":"Send message"}</span><b aria-hidden="true">{status==="sent"?"✓":"↗"}</b></button>
+        <button type="submit" className="contact-send" disabled={!configured||status==="sending"}><span>{status==="sending"?"Sending…":status==="sent"?"Send another message":"Send message"}</span><b aria-hidden="true">{status==="sent"?"✓":(<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg>)}</b></button>
         <p className="contact-privacy">Your name, email, and message are processed by Formspree to deliver your inquiry. Please avoid sending confidential information.</p>
         <p className="contact-status" role="status" aria-live="polite">{!configured?"Message delivery is not configured yet.":notice}</p>
       </form>

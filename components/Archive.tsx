@@ -30,7 +30,7 @@ function Sleeve({p}: {p:Project}){
 }
 function ArtCard({p,onOpen}: {p:Project;onOpen:(event:MouseEvent<HTMLButtonElement>)=>void}){
  return <button type="button" className="project-card" onClick={onOpen} onPointerMove={tiltMove} onPointerLeave={tiltLeave}>
-   <div className="project-media"><div className="mini-record"/><Sleeve p={p}/><div className="project-hover-caption" aria-hidden="true"><span>{p.time||p.category}</span><b>OPEN PROJECT ↗</b></div></div>
+   <div className="project-media"><div className="mini-record"/><Sleeve p={p}/><div className="project-hover-caption" aria-hidden="true"><span>{p.time||p.category}</span><b>OPEN PROJECT <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></b></div></div>
    <div className="project-info">
      <div><h3>{p.name}</h3><p>{p.category} · {p.status}</p></div><span className="plus" aria-hidden="true">+</span>
    </div>
@@ -46,7 +46,7 @@ function DocumentationView({item}:{item:Evidence}){
  return <div className="evidence-list">
   {!docs.length&&<div className="blank-media">Documentation not added yet.</div>}
   {photos.length>0&&<DocumentationStack key={JSON.stringify(photos)} photos={photos}/>}
-  {pdfs.map((doc,i)=><figure key={doc.url+i} className="evidence-item" data-file-kind="pdf"><a className="evidence-pdf" href={doc.url} target="_blank" rel="noopener noreferrer"><span className="evidence-pdf-icon" aria-hidden="true">PDF</span><span><strong>{doc.label}</strong><small>Open PDF document ↗</small></span></a></figure>)}
+  {pdfs.map((doc,i)=><figure key={doc.url+i} className="evidence-item" data-file-kind="pdf"><a className="evidence-pdf" href={doc.url} target="_blank" rel="noopener noreferrer"><span className="evidence-pdf-icon" aria-hidden="true">PDF</span><span><strong>{doc.label}</strong><small>Open PDF document <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></small></span></a></figure>)}
  </div>
 }
 function DocumentationStack({photos}:{photos:ReturnType<typeof evidence>}){
@@ -64,7 +64,7 @@ function DocumentationStack({photos}:{photos:ReturnType<typeof evidence>}){
     </button>
    })}
   </div>
-  <div className="doc-stack-caption" aria-live="polite"><strong>{current.label}</strong><a href={current.url} target="_blank" rel="noopener noreferrer">Open image ↗</a></div>
+  <div className="doc-stack-caption" aria-live="polite"><strong>{current.label}</strong><a href={current.url} target="_blank" rel="noopener noreferrer">Open image <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></a></div>
   {count>1&&<div className="doc-stack-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous photo">←</button><span>{String(active+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><button type="button" onClick={()=>move(1)} aria-label="Next photo">→</button></div>}
  </section>
 }
@@ -249,7 +249,7 @@ export default function Archive({content=defaults}:{content?:CmsContent}){
    </section>
    <section id="origin" className="section origin" ref={origin}>
     <div className="origin-layout">
-      <div className="origin-art" aria-label="Profile artwork"><div className="origin-paper"><div className="origin-art-top"><span>ABOUT ME</span><span>VOL. 01</span></div><div className="halftone"/><div className="profile-slot">{isSafeUrl(profile.image)?<img className="profile" src={profile.image} alt={profile.name} style={{width:"100%",height:"100%",objectFit:"contain"}}/>:<><div className="profile silhouette"><span>PROFILE<br/>PHOTO</span></div><span className="slot-note">Photo to be added</span></>}</div><div className="origin-art-bottom">INFORMATION SYSTEMS</div><button type="button" className="origin-profile-action" aria-label="Open profile" onClick={e=>openDetails({kind:"profile"},e)}><span>Explore profile ↗</span></button></div></div>
+      <div className="origin-art" aria-label="Profile artwork"><div className="origin-paper"><div className="origin-art-top"><span>ABOUT ME</span><span>VOL. 01</span></div><div className="halftone"/><div className="profile-slot">{isSafeUrl(profile.image)?<img className="profile" src={profile.image} alt={profile.name} style={{width:"100%",height:"100%",objectFit:"contain"}}/>:<><div className="profile silhouette"><span>PROFILE<br/>PHOTO</span></div><span className="slot-note">Photo to be added</span></>}</div><div className="origin-art-bottom">INFORMATION SYSTEMS</div><button type="button" className="origin-profile-action" aria-label="Open profile" onClick={e=>openDetails({kind:"profile"},e)}><span>Explore profile <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle"}}><path d="M7 17L17 7M7 7H17V17"/></svg></span></button></div></div>
       <div className="origin-copy">
        <p className="section-kicker" data-reveal><span/> About me</p>
        <h2 data-reveal>{profile.name}</h2>
